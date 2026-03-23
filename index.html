@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLFFY | Higher (Creed)</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        spBg: '#121212',
+                        spPanel: '#181818',
+                        spHover: '#282828',
+                        spGreen: '#1DB954',
+                        spText: '#FFFFFF',
+                        spSubtext: '#b3b3b3',
+                        spRed: '#E22134',
+                        spGold: '#FBBF24'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    boxShadow: {
+                        'glow-green': '0 0 20px rgba(29, 185, 84, 0.4)',
+                        'glow-gold': '0 0 20px rgba(251, 191, 36, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* WOLFFY AESTHETIC - HIGHER THEME */
+        body { 
+            background-color: #121212; 
+            color: #FFFFFF; 
+            overflow-x: hidden; 
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 15% 50%, rgba(29, 185, 84, 0.1), transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(251, 191, 36, 0.1), transparent 50%),
+                              linear-gradient(to bottom, #1a1a1a 0%, #121212 100%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(29, 185, 84, 0.5); }
+
+        /* Premium Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .spotify-lyrics-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* JIT Vocab Word */
+        .lyric-word {
+            position: relative; display: inline-block; cursor: pointer;
+            color: #FFFFFF; font-weight: 800; transition: all 0.2s;
+            border-bottom: 2px dashed #1DB954; padding-bottom: 2px;
+        }
+        .lyric-word:hover { color: #1DB954; text-shadow: 0 0 10px rgba(29, 185, 84, 0.5); }
+        .lyric-word.active { background: #1DB954; color: #121212; border-bottom: none; padding: 2px 6px; border-radius: 4px; }
+
+        /* Drills & Buttons */
+        .combat-btn { transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
+        .combat-btn:hover:not(:disabled) { background: rgba(255,255,255,0.15); border-color: rgba(29, 185, 84, 0.5); transform: scale(1.02); }
+        .combat-btn.correct { background: #1DB954; color: #121212; font-weight: bold; border-color: #1DB954; box-shadow: 0 0 15px rgba(29, 185, 84, 0.4); }
+        .combat-btn.wrong { background: #E22134; color: #FFFFFF; border-color: #E22134; opacity: 0.6; }
+
+        /* STT Box */
+        .stt-box {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid #1DB954;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .damage-flash { animation: shake 0.3s; box-shadow: inset 0 0 50px rgba(226, 33, 52, 0.4) !important; }
+        .xp-flash { box-shadow: inset 0 0 50px rgba(29, 185, 84, 0.4) !important; }
+
+        /* Drawers & Sliders */
+        .drawer { transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.3, 1); }
+        
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 24px; width: 24px;
+            background: #FFFFFF; border-radius: 50%; cursor: pointer;
+            margin-top: -10px; transition: transform 0.1s; border: 2px solid #121212;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #535353; border-radius: 2px; }
+        input[type=range]:focus::-webkit-slider-runnable-track { background: #FBBF24; }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden selection:bg-spGreen selection:text-spBg">
+
+    <!-- TOP NAV -->
+    <header class="fixed top-0 w-full z-40 glass-panel px-6 py-4 flex justify-between items-center border-b-0">
+        <div class="flex items-center gap-3">
+            <i class="fa-brands fa-spotify text-spGreen text-3xl drop-shadow-glow-green"></i>
+            <span class="font-bold text-xl tracking-tight">Wolffy <span class="text-xs bg-white text-black px-1 rounded ml-1 uppercase shadow-lg">A2</span></span>
+        </div>
+        
+        <div class="flex items-center gap-6 text-sm font-medium">
+            <div class="flex items-center gap-2" title="Energy (HP)">
+                <i class="fa-solid fa-heart text-spGreen drop-shadow-glow-green"></i>
+                <span id="hp-text" class="text-white">100%</span>
+            </div>
+            <div class="flex items-center gap-2" title="Fans (XP)">
+                <i class="fa-solid fa-star text-spGold drop-shadow-glow-gold"></i>
+                <span id="xp-text" class="text-white">0</span>
+            </div>
+            <button onclick="toggleFullScreen()" class="text-spSubtext hover:text-white transition-colors ml-2" title="Fullscreen">
+                <i class="fa-solid fa-expand text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main id="mission-content" class="flex-grow relative pt-20 pb-28 overflow-y-auto w-full z-10 flex flex-col items-center"></main>
+
+    <!-- RIGHT DRAWER: GENIUS INSIGHTS -->
+    <div id="intel-panel" class="fixed right-0 top-16 bottom-[90px] w-[380px] glass-panel border-l-0 border-white/10 z-[5000] translate-x-full drawer p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+            <h3 class="font-bold text-spSubtext text-sm tracking-widest uppercase"><i class="fa-solid fa-lightbulb text-spGold mr-2"></i>Genius Insights</h3>
+            <button onclick="closeIntel()" class="text-spSubtext hover:text-white transition-colors"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div id="intel-content" class="flex-grow text-base overflow-y-auto pr-2 scrollbar-hide"></div>
+    </div>
+
+    <!-- LEFT DRAWER: PLAYLIST -->
+    <div id="lesson-map" class="fixed left-0 top-16 bottom-[90px] w-[350px] glass-panel border-r-0 border-white/10 z-[5000] -translate-x-full drawer flex flex-col">
+        <div class="p-6 pb-2">
+            <h2 class="font-bold text-xl mb-1">Tracklist</h2>
+            <p class="text-xs text-spSubtext font-medium uppercase tracking-widest" id="map-subtitle">35 Steps • Pre-Intermediate A2</p>
+        </div>
+        <div class="px-6 py-4">
+            <div class="w-full h-1 bg-spHover rounded-full overflow-hidden">
+                <div id="playlist-progress" class="h-full bg-spGreen transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+        <div id="map-nodes" class="flex-grow flex flex-col gap-1 overflow-y-auto px-4 pb-4"></div>
+    </div>
+
+    <!-- RIGHT DRAWER: TEACHER'S NOTES -->
+    <div id="teacher-board" class="fixed right-0 top-0 h-full w-[450px] glass-panel border-l border-spGreen/30 z-[6000] translate-x-full drawer flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-black/20">
+            <h2 class="font-bold text-lg text-spGreen"><i class="fa-solid fa-chalkboard-user mr-2 drop-shadow-[0_0_8px_rgba(29,185,84,0.5)]"></i>Teacher's Board</h2>
+            <div class="flex gap-4">
+                <button onclick="clearNotes()" class="text-xs font-bold uppercase tracking-widest text-spSubtext hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1 rounded transition-colors"><i class="fa-solid fa-trash-can mr-1"></i>Clear</button>
+                <button onclick="toggleDrawer('teacher-board')" class="text-spSubtext hover:text-white"><i class="fa-solid fa-chevron-right text-xl"></i></button>
+            </div>
+        </div>
+        <div class="flex-grow relative">
+            <textarea id="t-notes" class="absolute inset-0 w-full h-full bg-transparent p-6 text-white text-lg resize-none focus:outline-none font-mono leading-relaxed" placeholder="> Type live corrections, vocabulary translations, or whiteboard notes here..."></textarea>
+        </div>
+    </div>
+
+    <!-- BOTTOM MUSIC PLAYER -->
+    <footer class="fixed bottom-0 w-full z-50 glass-panel border-t-0 border-white/5 px-4 py-3 flex justify-between items-center h-[90px]">
+        <div class="flex items-center gap-4 w-1/3">
+            <div class="w-14 h-14 bg-spHover rounded flex items-center justify-center overflow-hidden flex-shrink-0 shadow-[0_4px_15px_rgba(0,0,0,0.5)] group relative cursor-pointer" onclick="toggleDrawer('lesson-map')">
+                <!-- Replace image with a dynamic one fitting "Creed Higher" vibe -->
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&q=80&w=200" onerror="this.src='https://placehold.co/200x200/181818/1DB954?text=Creed'" alt="Album Cover" class="w-full h-full object-cover group-hover:opacity-50 transition-opacity">
+                <i class="fa-solid fa-list-ul absolute text-white opacity-0 group-hover:opacity-100 transition-opacity z-20"></i>
+            </div>
+            <div class="hidden sm:block truncate">
+                <h4 class="text-white text-sm font-semibold truncate cursor-pointer hover:underline" onclick="toggleDrawer('lesson-map')">Higher</h4>
+                <p class="text-spSubtext text-xs truncate">Creed • A2 Pre-Intermediate</p>
+            </div>
+            <button onclick="toggleDrawer('teacher-board')" class="ml-2 text-spSubtext hover:text-spGreen transition-colors" title="Teacher Notes">
+                <i class="fa-solid fa-chalkboard"></i>
+            </button>
+        </div>
+
+        <div class="flex flex-col items-center justify-center w-1/3 max-w-md">
+            <div class="flex items-center gap-6 mb-2">
+                <button onclick="prevStep()" id="btn-prev" class="text-spSubtext hover:text-white disabled:opacity-30 transition-colors text-lg"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"><i class="fa-solid fa-play ml-1 text-sm"></i></button>
+                <button onclick="nextStep()" id="btn-next" class="text-spSubtext hover:text-white disabled:opacity-30 transition-colors text-lg"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            <div class="w-full flex items-center gap-2 text-xs text-spSubtext font-mono">
+                <span id="current-step-display">01</span>
+                <div class="flex-grow h-1 bg-spHover rounded-full overflow-hidden">
+                    <div id="player-progress" class="h-full bg-white hover:bg-spGreen transition-all duration-300"></div>
+                </div>
+                <span id="total-step-display">35</span>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 w-1/3 text-spSubtext">
+            <i class="fa-solid fa-microphone text-sm hover:text-white cursor-pointer transition-colors" title="Lyrics"></i>
+            <i class="fa-solid fa-volume-high text-sm"></i>
+            <div class="w-20 h-1 bg-spHover rounded-full hidden sm:block">
+                <div class="h-full w-2/3 bg-spSubtext hover:bg-spGreen rounded-full cursor-pointer transition-colors"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ENGINE LOGIC -->
+    <script>
+        let state = { hp: 100, xp: 0, current: 0 };
+
+        const intelDB = {
+            "dreaming": { emoji: "💭", title: "Dreaming", type: "Verb (Gerund)", meaning: "Experiencing images and stories in your mind while you sleep.", example: "When dreaming, I am guided to another world.", followUp: "What is the best dream you have ever had?" },
+            "guided": { emoji: "🧭", title: "Guided", type: "Verb (Passive)", meaning: "Shown the way; directed by someone or something.", example: "I am guided to another world.", followUp: "Who is the person that guides you in your life?" },
+            "higher": { emoji: "⬆️", title: "Higher", type: "Adjective (Comparative)", meaning: "Further up; above everything else. Escaping normal life.", example: "Can you take me higher?", followUp: "Where is the highest place you have ever visited?" },
+            "blind": { emoji: "🦯", title: "Blind", type: "Adjective", meaning: "Unable to see.", example: "To a place where blind men see.", followUp: "If you were blind for a day, what would you miss seeing the most?" },
+            "golden": { emoji: "✨", title: "Golden", type: "Adjective", meaning: "Made of gold, or bright yellow like gold. Very special.", example: "To a place with golden streets.", followUp: "What is your most golden (special) memory?" },
+            "streets": { emoji: "🛣️", title: "Streets", type: "Noun", meaning: "Public roads in a city or town.", example: "The streets of my city are busy.", followUp: "Are the streets in your city quiet or noisy?" },
+            
+            // Grammar
+            "superlative_short": { emoji: "🥇", title: "Short Adjectives", type: "Grammar: Superlative", meaning: "For short words, we add '-EST' to show the maximum level.", example: "High -> The Highest. Old -> The Oldest.", followUp: "Who is the OLDEST person in your family?" },
+            "superlative_long": { emoji: "💎", title: "Long Adjectives", type: "Grammar: Superlative", meaning: "For long words, we use 'THE MOST' before the word.", example: "Beautiful -> The most beautiful.", followUp: "What is the MOST BEAUTIFUL city in the world?" },
+            "superlative_irregular": { emoji: "🏆", title: "Irregulars", type: "Grammar: Superlative", meaning: "Some words change completely. Good -> The Best. Bad -> The Worst.", example: "This is the best song.", followUp: "What is the BEST movie you have ever seen?" }
+        };
+
+        const lessonData = [
+            // 1. TEACHER'S GUIDE
+            {
+                title: "Instructor's Guide",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-8 fade-in">
+                        <div class="glass-panel p-8 rounded-2xl relative shadow-2xl">
+                            <span class="absolute -top-3 left-6 bg-spBg px-3 text-spGreen text-xs font-bold uppercase tracking-widest border border-spGreen/30 rounded-full py-1 shadow-lg">Teacher Only</span>
+                            <h2 class="font-bold text-3xl mb-6 text-white drop-shadow-md">Wolffy A2 Plan (Higher)</h2>
+                            <div class="space-y-4 text-white/80 text-base">
+                                <p><strong class="text-white">Goal:</strong> Teach <strong class="text-spGreen">Superlatives</strong> (the highest, the most beautiful, the best) using the context of finding the "ultimate/perfect" place.</p>
+                                <p><strong class="text-white">Song:</strong> Higher - Creed (1999)</p>
+                                <p><strong class="text-white">Strategy:</strong> The song talks about going "higher" (comparative). We will use this to contrast and introduce the "highest" (superlative). The slides are full of 80% STT prompts.</p>
+                                <p class="mt-6 p-4 bg-white/10 rounded-xl border border-white/5"><i class="fa-solid fa-expand text-spGreen mr-2"></i><strong>Tip:</strong> Press F11 or use the button to enter Fullscreen mode.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 2. COVER
+            {
+                title: "Album Cover",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 mb-8 rounded-2xl shadow-[0_20px_50px_rgba(251,191,36,0.3)] overflow-hidden border-4 border-spGold/50 relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-spPanel to-spGold/20 flex flex-col items-center justify-center pointer-events-none">
+                                <i class="fa-solid fa-cloud text-6xl text-white mb-2 opacity-30"></i>
+                            </div>
+                            <!-- Creed Human Clay cover or generic epic sky -->
+                            <img src="https://images.unsplash.com/photo-1513628253939-010e64ac66cd?auto=format&fit=crop&q=80&w=800" alt="Sky and Clouds" class="absolute inset-0 w-full h-full object-cover z-10 opacity-90">
+                        </div>
+                        <h1 class="font-black text-5xl sm:text-7xl text-white mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] uppercase">Higher</h1>
+                        <p class="text-white/70 text-xl mb-8 font-medium tracking-widest uppercase">Creed</p>
+                        <div class="flex gap-3">
+                            <span class="glass-panel text-white border border-white/20 px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wider shadow-lg">A2 Pre-Intermediate</span>
+                            <span class="glass-panel text-spGold border border-spGold/50 px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wider shadow-lg">Superlatives</span>
+                        </div>
+                    </div>
+                `
+            },
+            // 3-5. PRE-TEACHING (Warmups based on Extremes / Superlatives subtly)
+            {
+                title: "Warmup 1",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">About You</h2></div>
+                        <div class="glass-panel p-10 md:p-14 rounded-3xl text-center w-full shadow-[0_10px_40px_rgba(29,185,84,0.2)] border-t-4 border-spGreen">
+                            <i class="fa-solid fa-earth-americas text-6xl text-spGreen mb-6 drop-shadow-glow-green"></i>
+                            <p class="mb-10 font-black text-4xl leading-snug text-white">What is the <span class="text-spGreen">most beautiful</span> place you have ever visited?</p>
+                            
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl">
+                                <span class="text-xs font-mono text-spGreen block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium italic">"The most beautiful place I know is... because..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Warmup 2",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">About You</h2></div>
+                        <div class="glass-panel p-10 md:p-14 rounded-3xl text-center w-full shadow-[0_10px_40px_rgba(251,191,36,0.2)] border-t-4 border-spGold">
+                            <i class="fa-solid fa-cloud-moon text-6xl text-spGold mb-6 drop-shadow-glow-gold"></i>
+                            <p class="mb-10 font-black text-4xl leading-snug text-white">Do you prefer your <span class="text-spGold">dreams</span> or your <span class="text-gray-400">real life</span>?</p>
+                            
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl border-l-spGold">
+                                <span class="text-xs font-mono text-spGold block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium italic">"Sometimes I prefer my dreams because..." / "I prefer reality because..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Warmup 3",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="text-center mb-8"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">About You</h2></div>
+                        <div class="glass-panel p-10 md:p-14 rounded-3xl text-center w-full shadow-[0_10px_40px_rgba(226,33,52,0.2)] border-t-4 border-spRed">
+                            <i class="fa-solid fa-battery-quarter text-6xl text-spRed mb-6 drop-shadow-[0_0_15px_rgba(226,33,52,0.5)]"></i>
+                            <p class="mb-10 font-black text-4xl leading-snug text-white">What is the <span class="text-spRed">worst</span> thing about your daily routine?</p>
+                            
+                            <div class="stt-box p-6 bg-white/5 text-left rounded-xl border-l-spRed">
+                                <span class="text-xs font-mono text-spRed block mb-2 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Speak:</span>
+                                <p class="text-white text-xl font-medium italic">"The worst part of my day is..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 6-9. SECRET LYRICS
+            {
+                title: "Lyric Decryption 1",
+                html: `
+                    <div class="w-full h-full flex flex-col max-w-5xl mx-auto px-4 py-8 fade-in">
+                        <div class="text-center mb-6"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">Question 1</h2></div>
+                        
+                        <div class="flex-grow glass-panel p-8 md:p-12 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between w-full">
+                            <div class="text-center my-auto">
+                                <p class="font-black text-4xl md:text-5xl leading-snug drop-shadow-lg">"When <span class="lyric-word" onclick="revealIntel('dreaming', this)">dreaming</span> I'm <span class="lyric-word" onclick="revealIntel('guided', this)">guided</span> to another world."</p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-6 mt-8 w-full">
+                                <div class="stt-box p-8 bg-white/5 text-left rounded-2xl shadow-md border-l-4">
+                                    <span class="text-sm font-mono text-spGreen block mb-3 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Discuss:</span>
+                                    <p class="text-white text-xl font-medium">Do you think dreams have a hidden meaning, or are they just random images?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Lyric Decryption 2",
+                html: `
+                    <div class="w-full h-full flex flex-col max-w-5xl mx-auto px-4 py-8 fade-in">
+                        <div class="text-center mb-6"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">Question 2</h2></div>
+                        
+                        <div class="flex-grow glass-panel p-8 md:p-12 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between w-full border-l-4 border-l-spGold">
+                            <div class="text-center my-auto">
+                                <p class="font-black text-5xl md:text-7xl leading-snug drop-shadow-glow-gold">"Can you take me <span class="lyric-word" onclick="revealIntel('higher', this)">higher</span>?"</p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-6 mt-8 w-full">
+                                <div class="stt-box p-8 bg-white/5 text-left rounded-2xl shadow-md border-l-spGold">
+                                    <span class="text-sm font-mono text-spGold block mb-3 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Discuss:</span>
+                                    <p class="text-white text-xl font-medium">The singer wants to escape his normal life. Why do people want to escape reality?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Lyric Decryption 3",
+                html: `
+                    <div class="w-full h-full flex flex-col max-w-5xl mx-auto px-4 py-8 fade-in">
+                        <div class="text-center mb-6"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">Question 3</h2></div>
+                        
+                        <div class="flex-grow glass-panel p-8 md:p-12 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between w-full">
+                            <div class="text-center my-auto">
+                                <p class="font-black text-4xl md:text-5xl leading-snug drop-shadow-lg">"To a place where <span class="lyric-word" onclick="revealIntel('blind', this)">blind</span> men see."</p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-6 mt-8 w-full">
+                                <div class="stt-box p-8 bg-white/5 text-left rounded-2xl shadow-md border-l-4">
+                                    <span class="text-sm font-mono text-spGreen block mb-3 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Discuss:</span>
+                                    <p class="text-white text-xl font-medium">He is talking about a perfect, magical place. Do you think a perfect place exists on Earth?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Lyric Decryption 4",
+                html: `
+                    <div class="w-full h-full flex flex-col max-w-5xl mx-auto px-4 py-8 fade-in">
+                        <div class="text-center mb-6"><h2 class="font-bold text-2xl text-spSubtext uppercase tracking-widest">Question 4</h2></div>
+                        
+                        <div class="flex-grow glass-panel p-8 md:p-12 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between w-full border-l-4 border-l-spGold">
+                            <div class="text-center my-auto">
+                                <p class="font-black text-4xl md:text-5xl leading-tight drop-shadow-lg">"To a place with <span class="lyric-word" onclick="revealIntel('golden', this)">golden</span> <span class="lyric-word" onclick="revealIntel('streets', this)">streets</span>."</p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-6 mt-8 w-full">
+                                <div class="stt-box p-8 bg-white/5 text-left rounded-2xl shadow-md border-l-spGold">
+                                    <span class="text-sm font-mono text-spGold block mb-3 uppercase tracking-widest"><i class="fa-solid fa-microphone mr-2"></i>Discuss:</span>
+                                    <p class="text-white text-xl font-medium">Imagine a city with golden streets. Would you prefer to live in a rich golden city, or in a quiet forest?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 10-12. THE REVEAL & VIDEO
+            {
+                title: "The Reveal",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <i class="fa-solid fa-record-vinyl text-7xl text-spGold mb-8 animate-spin-slow drop-shadow-glow-gold" style="animation: spin 4s linear infinite;"></i>
+                        <h1 class="font-black text-5xl md:text-7xl text-white mb-6 tracking-tight drop-shadow-lg uppercase">It's a Rock Anthem!</h1>
+                        <p class="text-white/70 text-2xl mb-12 font-medium max-w-2xl leading-relaxed">Today we are analyzing extremes and escaping reality with one of the biggest rock songs of the 90s.</p>
+                        <button onclick="nextStep()" class="bg-white text-black font-bold text-lg rounded-full py-4 px-12 hover:scale-105 transition-transform shadow-[0_10px_30px_rgba(255,255,255,0.2)]">Show me</button>
+                    </div>
+                `
+            },
+            {
+                title: "The Artist",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in flex flex-col items-center">
+                        <div class="w-full max-w-lg h-64 rounded-2xl mb-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/10 overflow-hidden relative group">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-spBg to-spGold/20 flex flex-col items-center justify-center pointer-events-none"></div>
+                            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&q=80&w=800" alt="Rock Band" class="absolute inset-0 w-full h-full object-cover z-10 transition-opacity opacity-80 grayscale">
+                        </div>
+                        <h2 class="font-black text-5xl text-white mb-4 text-center drop-shadow-lg uppercase tracking-wider">Creed</h2>
+                        <p class="text-xl text-white/70 text-center max-w-2xl leading-relaxed">Creed is an American rock band. "Higher" was written about the singer's desire to escape the problems of the real world and find a perfect, heavenly place.</p>
+                    </div>
+                `
+            },
+            {
+                title: "The Track (Video)",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-8 fade-in h-full flex flex-col justify-center">
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(251,191,36,0.4)] border border-white/10 bg-black">
+                            <!-- Official Video timestamp around chorus -->
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/J16lInLZRms?start=66&rel=0&modestbranding=1" title="Creed Higher Video" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <p class="text-center text-white/50 mt-8 text-sm font-mono tracking-widest uppercase"><i class="fa-solid fa-headphones mr-2"></i>Listen to the epic chorus.</p>
+                    </div>
+                `
+            },
+            // 13-16. GRAMMAR DISCOVERY (SUPERLATIVES)
+            {
+                title: "Grammar: The Extremes",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-black text-4xl text-white mb-4 drop-shadow-md">The Ultimate Level</h2>
+                            <p class="text-white/80 text-lg leading-relaxed max-w-xl mx-auto">The singer wants to go "higher" (comparative). But what if he wants to reach the absolute top? We use <strong class="text-spGold">Superlatives</strong> to talk about the extreme limit.</p>
+                        </div>
+                        <h3 class="font-bold text-2xl text-spGreen mb-6 border-b border-white/10 pb-4 drop-shadow-md">Rule 1: Short Adjectives 🥇</h3>
+                        <div class="glass-panel p-10 rounded-3xl flex flex-col items-center shadow-2xl">
+                            <p class="text-white/70 mb-6 font-medium">Add <strong class="text-white">THE</strong> + <strong class="text-spGreen">-EST</strong> to short words.</p>
+                            <div class="flex gap-4 text-2xl sm:text-3xl font-bold mb-8 items-center flex-wrap justify-center">
+                                <span class="bg-white/10 text-white border border-white/20 px-6 py-3 rounded-xl shadow-lg">High</span>
+                                <span class="text-white/50"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="bg-spGreen text-black px-6 py-3 rounded-xl shadow-[0_0_15px_rgba(29,185,84,0.5)]">The Highest</span>
+                            </div>
+                            <p class="text-white/70 text-lg mb-2">Old -> The oldest.</p>
+                            <p class="text-white/70 text-lg">Fast -> The fastest.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar: Long Adjectives",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-black text-4xl text-white mb-4 drop-shadow-md">Big Words</h2>
+                        </div>
+                        <h3 class="font-bold text-2xl text-spGold mb-6 border-b border-white/10 pb-4 drop-shadow-md">Rule 2: Long Adjectives 💎</h3>
+                        <div class="glass-panel p-10 rounded-3xl flex flex-col items-center shadow-2xl border border-spGold/20">
+                            <p class="text-white/70 mb-6 font-medium text-center">For long words (3+ syllables), we don't add -est. We use <strong class="text-spGold">THE MOST</strong>.</p>
+                            <div class="flex gap-3 text-xl sm:text-2xl font-bold mb-8 items-center flex-wrap justify-center">
+                                <span class="bg-white/10 text-white border border-white/20 px-4 py-2 rounded-lg">Beautiful</span>
+                                <span class="text-white/50"><i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="bg-spGold text-black px-4 py-2 rounded-lg shadow-glow-gold">The most beautiful</span>
+                            </div>
+                            <p class="text-white/70 text-lg mb-2">Expensive -> The most expensive.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar: Irregulars",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in">
+                        <div class="text-center mb-10">
+                            <h2 class="font-black text-4xl text-white mb-4 drop-shadow-md">The Rebels</h2>
+                        </div>
+                        <h3 class="font-bold text-2xl text-spRed mb-6 border-b border-white/10 pb-4 drop-shadow-md">Rule 3: Irregulars 🏆</h3>
+                        <div class="glass-panel p-10 rounded-3xl flex flex-col items-center shadow-2xl border-t-4 border-spRed">
+                            <p class="text-white/70 mb-6 font-medium text-center">These words change completely. You must memorize them.</p>
+                            
+                            <div class="grid grid-cols-2 gap-8 w-full">
+                                <div class="bg-black/40 p-6 rounded-xl border border-white/5 text-center">
+                                    <p class="text-xl text-gray-400 mb-2">Good</p>
+                                    <p class="text-3xl font-bold text-spGreen">The Best</p>
+                                </div>
+                                <div class="bg-black/40 p-6 rounded-xl border border-white/5 text-center">
+                                    <p class="text-xl text-gray-400 mb-2">Bad</p>
+                                    <p class="text-3xl font-bold text-spRed drop-shadow-[0_0_10px_rgba(226,33,52,0.5)]">The Worst</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Grammar Sandbox",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-4 drop-shadow-md">Interactive Sandbox</h2>
+                        <p class="text-lg text-white/60 mb-10 font-medium">Click the blurred boxes to reveal the Superlatives.</p>
+                        
+                        <div class="glass-panel p-10 md:p-14 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col gap-10 text-left">
+                            
+                            <div class="border-b border-white/10 pb-6">
+                                <p class="text-xl text-white/50 mb-2 italic">Short: Cold</p>
+                                <p class="font-black text-3xl md:text-4xl text-white tracking-wide">"Antarctica is <span class="inline-block min-w-[150px] text-center bg-white/20 text-transparent border border-white/20 rounded cursor-pointer transition-all duration-300 select-none hover:bg-white/30 backdrop-blur-md" onclick="revealSandbox(this, 'the coldest')">???</span> place on Earth."</p>
+                            </div>
+
+                            <div class="border-b border-white/10 pb-6">
+                                <p class="text-xl text-white/50 mb-2 italic">Long: Dangerous</p>
+                                <p class="font-black text-3xl md:text-4xl text-white tracking-wide">"This is <span class="inline-block min-w-[200px] text-center bg-white/20 text-transparent border border-white/20 rounded cursor-pointer transition-all duration-300 select-none hover:bg-white/30 backdrop-blur-md" onclick="revealSandbox(this, 'the most dangerous')">???</span> city in the country."</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xl text-white/50 mb-2 italic">Irregular: Good</p>
+                                <p class="font-black text-3xl md:text-4xl text-white tracking-wide">"Yesterday was <span class="inline-block min-w-[120px] text-center bg-white/20 text-transparent border border-white/20 rounded cursor-pointer transition-all duration-300 select-none hover:bg-white/30 backdrop-blur-md" onclick="revealSandbox(this, 'the best')">???</span> day of my life."</p>
+                            </div>
+
+                        </div>
+                    </div>
+                `
+            },
+            // 17-26. DRILLS (Combat)
+            {
+                title: "Drill 1: Short Adj",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Choose the Superlative 🥇</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-1">
+                            <p class="text-xl text-white/60 mb-6 font-medium">Mount Everest is very high.</p>
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"It is _____ mountain in the world."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, false, 1)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the most high</button>
+                                <button onclick="checkCombat(this, true, 1)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the highest</button>
+                            </div>
+                            <div class="stt-box p-6 mt-8 hidden slide-up text-left glass-panel rounded-2xl" id="fb-1">
+                                <p class="text-spGreen font-bold mb-2 text-lg drop-shadow-sm">Correct!</p>
+                                <p class="text-white/90 text-base">Short adjective = THE + EST.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 2: Long Adj",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Choose the Superlative 💎</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-2">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"She is _____ beautiful woman I know."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, true, 2)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the most</button>
+                                <button onclick="checkCombat(this, false, 2)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the more</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 3: Irregular",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Irregular Check 🏆</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-3">
+                            <p class="text-xl text-white/60 mb-6 font-medium">This pizza is very good!</p>
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"It is _____ pizza in the city."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, false, 3)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the goodest</button>
+                                <button onclick="checkCombat(this, true, 3)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the best</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 4: Irregular",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Irregular Check 🏆</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl border-l-4 border-spRed" id="drill-4">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"This is _____ movie I have ever seen. It's terrible!"</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, true, 4)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the worst</button>
+                                <button onclick="checkCombat(this, false, 4)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the baddest</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 5: Short Adj",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Choose the Superlative 🥇</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-5">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"Russia is _____ country in the world." (Big)</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, false, 5)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the most big</button>
+                                <button onclick="checkCombat(this, true, 5)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the biggest</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 6: Vocabulary",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Vocabulary Check ✨</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-6">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"To a place with _____ streets."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, true, 6)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">golden</button>
+                                <button onclick="checkCombat(this, false, 6)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">silver</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 7: Vocabulary",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Vocabulary Check 🦯</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-7">
+                            <p class="text-xl text-white/60 mb-6 font-medium">A person who cannot see is...</p>
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"To a place where _____ men see."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, false, 7)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">deaf</button>
+                                <button onclick="checkCombat(this, true, 7)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">blind</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 8: Logic",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Logic Check 🧠</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-8">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">What is the opposite of "the highest"?</p>
+                            <div class="grid grid-cols-1 gap-4">
+                                <button onclick="checkCombat(this, false, 8)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the biggest</button>
+                                <button onclick="checkCombat(this, true, 8)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the lowest</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 9: Long Adj",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Choose the Superlative 💎</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl" id="drill-9">
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"This is _____ difficult language to learn."</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, true, 9)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the most</button>
+                                <button onclick="checkCombat(this, false, 9)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">the more</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Drill 10: Grammar Summary",
+                html: `
+                    <div class="w-full max-w-2xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-3xl text-white mb-12 drop-shadow-md">Grammar Summary</h2>
+                        <div class="glass-panel p-10 rounded-3xl shadow-2xl border-t-4 border-spGold" id="drill-10">
+                            <p class="text-xl text-white/60 mb-6 font-medium">To create a Superlative, we almost always need the word...</p>
+                            <p class="text-3xl font-bold text-white mb-10 drop-shadow-md">"_____ highest / _____ most beautiful"</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="checkCombat(this, true, 10)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">The</button>
+                                <button onclick="checkCombat(this, false, 10)" class="combat-btn text-white p-5 rounded-2xl font-bold text-xl">A</button>
+                            </div>
+                            <div id="fb-10" class="stt-box p-6 mt-8 hidden slide-up text-left glass-panel rounded-2xl"><p class="text-spGreen font-bold text-lg drop-shadow-sm">Exactly! We are talking about ONE specific, unique thing.</p></div>
+                        </div>
+                    </div>
+                `
+            },
+            // 27-29. PRONUNCIATION
+            {
+                title: "Pronunciation: Connected Speech",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-8 border-b border-white/10 pb-4 drop-shadow-md">Speak like a Rock Star 🎤</h2>
+                        <div class="glass-panel p-12 rounded-3xl mb-10 shadow-2xl">
+                            <p class="text-xl text-white/70 mb-6 font-medium">When sung fast, "Can you" blends together, and "take me" drops the hard 'e'.</p>
+                            <div class="flex justify-around mt-8">
+                                <div>
+                                    <p class="text-2xl font-bold text-white line-through decoration-spRed decoration-4">Can you</p>
+                                    <p class="text-spGold font-mono mt-2 text-3xl font-bold">/ kən - jə /</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-white line-through decoration-spRed decoration-4">Take me</p>
+                                    <p class="text-spGold font-mono mt-2 text-3xl font-bold">/ teik - mi /</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Pronunciation: Silent GH",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-8 border-b border-white/10 pb-4 drop-shadow-md">The Silent GH 🤫</h2>
+                        <div class="glass-panel p-12 rounded-3xl mb-10 shadow-2xl border-l-4 border-spRed">
+                            <p class="text-xl text-white/70 mb-6 font-medium">In words like "High" and "Higher", the "GH" is completely silent!</p>
+                            <div class="text-center mt-8">
+                                <p class="text-4xl font-bold text-white tracking-widest">HI<span class="text-spRed opacity-50 line-through">GH</span>ER</p>
+                                <p class="text-spGreen font-mono mt-4 text-2xl">/ haɪ - ər /</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Pronunciation: Practice",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-8 drop-shadow-md">Practice Time!</h2>
+                        <div class="stt-box p-10 glass-panel rounded-2xl shadow-xl border-l-8 border-spGold">
+                            <span class="text-xs text-spGold font-bold uppercase tracking-widest block mb-4 drop-shadow-sm">Sing it out loud:</span>
+                            <p class="text-white text-4xl font-black mb-6 italic">"Can you take me higher?"</p>
+                            <p class="text-white text-4xl font-black italic">"To a place where blind men see."</p>
+                        </div>
+                    </div>
+                `
+            },
+            // 30-32. MORAL DILEMMAS (SLIDERS)
+            {
+                title: "Your Vibe: The Perfect Place",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-12 drop-shadow-md">What is your ideal world?</h2>
+                        <div class="glass-panel p-12 rounded-3xl shadow-2xl">
+                            <div class="flex justify-between font-bold text-xl md:text-2xl mb-10">
+                                <span class="text-white drop-shadow-md">Golden Streets (Rich City) 🏙️</span>
+                                <span class="text-white drop-shadow-md">Beautiful Nature 🌲</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left border-l-spGold glass-panel rounded-2xl">
+                                <span class="text-xs text-spGold font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-xl font-medium">"For me, the best place in the world is... because..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Your Vibe: Ambition",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-12 drop-shadow-md">"Can you take me higher?"</h2>
+                        <div class="glass-panel p-12 rounded-3xl shadow-2xl">
+                            <div class="flex justify-between font-bold text-xl md:text-2xl mb-10">
+                                <span class="text-white drop-shadow-md w-1/2 text-left">I am happy where I am 😌</span>
+                                <span class="text-white drop-shadow-md w-1/2 text-right">I always want MORE 🚀</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left border-l-white glass-panel rounded-2xl">
+                                <span class="text-xs text-white/50 font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-xl font-medium">"I think I am a person who... My biggest dream is to..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Your Vibe: Music",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-16 fade-in text-center">
+                        <h2 class="font-bold text-4xl text-white mb-12 drop-shadow-md">Music Style</h2>
+                        <div class="glass-panel p-12 rounded-3xl shadow-2xl">
+                            <div class="flex justify-between font-bold text-xl md:text-2xl mb-10">
+                                <span class="text-white drop-shadow-md w-1/2 text-left">Classic 90s Rock 🎸</span>
+                                <span class="text-white drop-shadow-md w-1/2 text-right">Modern Pop / Trap 🎧</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="shadow-lg">
+                            <div class="stt-box p-8 mt-16 text-left border-l-white glass-panel rounded-2xl">
+                                <span class="text-xs text-white/50 font-bold uppercase tracking-widest block mb-3">Speak:</span>
+                                <p class="text-white text-xl font-medium">"The best music genre in my opinion is..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 33-35. SPEAKING ARENA
+            {
+                title: "Speaking 1: The Extremes",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-trophy text-7xl text-spGold mb-8 drop-shadow-glow-gold"></i>
+                        <h2 class="font-bold text-4xl text-white mb-10 drop-shadow-md">The Extremes</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left border border-spGold/30 shadow-[0_0_40px_rgba(251,191,36,0.1)]">
+                            <p class="text-white/80 text-xl mb-8 font-medium">Use superlatives to tell me about your life!</p>
+                            <ul class="space-y-6 text-white text-2xl font-bold">
+                                <li>1. What is <span class="text-spGold drop-shadow-sm">the best</span> food you can cook?</li>
+                                <li>2. What is <span class="text-spGold drop-shadow-sm">the most expensive</span> thing you own?</li>
+                                <li>3. What is <span class="text-spRed drop-shadow-sm">the worst</span> movie you have seen?</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Speaking 2: Interview",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-microphone-lines text-7xl text-white mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"></i>
+                        <h2 class="font-bold text-4xl text-white mb-10 drop-shadow-md">Interview the Teacher</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left shadow-2xl">
+                            <p class="text-white/80 text-xl mb-8 font-medium">Ask your teacher 3 questions using Superlatives.</p>
+                            <ul class="space-y-6 text-white text-2xl font-bold">
+                                <li>👉 "What is <span class="text-spGreen">the most beautiful</span>..."</li>
+                                <li>👉 "What is <span class="text-spGreen">the best</span>..."</li>
+                                <li>👉 "What is <span class="text-spRed">the worst</span>..."</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Speaking 3: Roleplay",
+                html: `
+                    <div class="w-full max-w-3xl mx-auto px-4 py-12 fade-in text-center">
+                        <i class="fa-solid fa-door-open text-7xl text-spGreen mb-8 drop-shadow-glow-green"></i>
+                        <h2 class="font-bold text-4xl text-white mb-10 drop-shadow-md">Roleplay: The Magic Door</h2>
+                        <div class="glass-panel p-12 rounded-3xl text-left shadow-2xl border-l-4 border-spGreen">
+                            <p class="text-white/80 text-xl mb-6 font-medium">You found a magic door. You opened it, and it took you to a "higher place". Describe what you see to your friend (the teacher).</p>
+                            <div class="stt-box p-6 border-l-spGreen glass-panel rounded-2xl mt-8">
+                                <span class="text-xs text-spGreen font-bold uppercase tracking-widest block mb-2">Speak:</span>
+                                <p class="text-white font-medium text-lg italic">"You won't believe it! It is the most beautiful place! I can see..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // 36. FINAL BOSS
+            {
+                title: "Sing it!",
+                html: `
+                    <div class="w-full max-w-4xl mx-auto px-4 py-12 fade-in text-center">
+                        <h2 class="font-black text-6xl text-spGold mb-12 tracking-tight drop-shadow-glow-gold">KARAOKE TIME 🎤</h2>
+                        <div class="glass-panel p-12 rounded-[2.5rem] border border-spGold/30 inline-block shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
+                            <p class="font-black text-3xl md:text-5xl text-white mb-8 drop-shadow-lg">"Can you take me higher?"</p>
+                            <p class="font-black text-3xl md:text-5xl text-white mb-8 drop-shadow-lg">"To a place where blind men see"</p>
+                            <p class="font-black text-3xl md:text-5xl text-white mb-8 drop-shadow-lg">"Can you take me higher?"</p>
+                            <p class="font-black text-4xl md:text-6xl text-spGold mt-12 drop-shadow-glow-gold">"To a place with golden streets!"</p>
+                        </div>
+                    </div>
+                `
+            },
+            // 37. WRAP
+            {
+                title: "Playlist Complete",
+                html: `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center px-4 fade-in">
+                        <i class="fa-solid fa-circle-check text-8xl text-spGreen mb-8 drop-shadow-glow-green"></i>
+                        <h1 class="font-black text-5xl md:text-7xl text-white mb-6 tracking-tight drop-shadow-lg uppercase">Playlist Complete</h1>
+                        <p class="text-white/70 text-2xl mb-12 font-medium">You survived "Higher".</p>
+                        
+                        <div class="flex gap-16 mb-16 glass-panel p-10 rounded-3xl shadow-2xl border border-white/10">
+                            <div class="flex flex-col items-center">
+                                <span class="text-white/50 text-sm uppercase tracking-widest font-bold mb-3">Energy</span>
+                                <span id="final-hp" class="text-white text-5xl font-black drop-shadow-md">100%</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-spGold text-sm uppercase tracking-widest font-bold mb-3">Fans (XP)</span>
+                                <span id="final-xp" class="text-white text-5xl font-black drop-shadow-md">0</span>
+                            </div>
+                        </div>
+                        <button onclick="location.reload()" class="bg-white text-black font-bold text-lg rounded-full py-5 px-16 hover:scale-105 transition-transform shadow-[0_10px_30px_rgba(255,255,255,0.2)] uppercase tracking-widest">Play Again</button>
+                    </div>
+                `,
+                onLoad: () => {
+                    document.getElementById('final-hp').innerText = state.hp + "%";
+                    document.getElementById('final-xp').innerText = state.xp;
+                }
+            }
+        ];
+
+        // 3. ENGINE LOGIC
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) { document.exitFullscreen(); }
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('hp-text').innerText = state.hp + "%";
+            document.getElementById('xp-text').innerText = state.xp;
+            const total = lessonData.length - 1;
+            const percentage = (state.current / total) * 100;
+            document.getElementById('playlist-progress').style.width = `${percentage}%`;
+            document.getElementById('player-progress').style.width = `${percentage}%`;
+        }
+
+        function takeDamage(amount) {
+            state.hp = Math.max(0, state.hp - amount);
+            updateHUD();
+            document.body.classList.add('damage-flash');
+            setTimeout(() => document.body.classList.remove('damage-flash'), 400);
+            if (state.hp <= 0) { 
+                alert("Game Over! Out of Energy."); 
+                location.reload(); 
+            }
+        }
+
+        function gainXP(amount) { state.xp += amount; updateHUD(); }
+
+        function renderMap() {
+            const container = document.getElementById('map-nodes');
+            document.getElementById('map-subtitle').innerText = `${lessonData.length} Steps • Pre-Intermediate A2`;
+            document.getElementById('total-step-display').innerText = lessonData.length;
+
+            container.innerHTML = lessonData.map((step, i) => {
+                let color = i === state.current ? 'text-spGreen font-bold' : (i < state.current ? 'text-white' : 'text-spSubtext');
+                return `
+                <div class="flex items-center justify-between p-2 rounded cursor-pointer hover:bg-spHover group" onclick="jumpTo(${i})">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-mono w-4 text-right ${i === state.current ? 'text-spGreen' : 'text-spSubtext'}">${i + 1}</span>
+                        <span class="text-sm ${color}">${step.title}</span>
+                    </div>
+                    ${i === state.current ? '<i class="fa-solid fa-volume-high text-spGreen text-xs"></i>' : '<i class="fa-solid fa-play text-white opacity-0 group-hover:opacity-100 text-xs"></i>'}
+                </div>
+            `}).join('');
+        }
+
+        function renderStep() {
+            closeIntel();
+            const stage = document.getElementById('mission-content');
+            stage.innerHTML = lessonData[state.current].html;
+            
+            let displayNum = state.current + 1;
+            document.getElementById('current-step-display').innerText = displayNum < 10 ? `0${displayNum}` : displayNum;
+            document.getElementById('btn-prev').disabled = state.current === 0;
+            document.getElementById('btn-next').disabled = state.current === lessonData.length - 1;
+            
+            if (lessonData[state.current].onLoad) lessonData[state.current].onLoad();
+            renderMap();
+            updateHUD();
+        }
+
+        function nextStep() { if (state.current < lessonData.length - 1) { state.current++; renderStep(); } }
+        function prevStep() { if (state.current > 0) { state.current--; renderStep(); } }
+        function jumpTo(idx) { state.current = idx; renderStep(); toggleDrawer('lesson-map'); }
+
+        function toggleDrawer(id) {
+            const drawers = ['lesson-map', 'intel-panel', 'teacher-board'];
+            drawers.forEach(drawerId => {
+                const drawer = document.getElementById(drawerId);
+                if (!drawer) return;
+                
+                if (drawerId === id) {
+                    if (drawer.classList.contains('translate-x-full') || drawer.classList.contains('-translate-x-full')) {
+                        drawer.classList.remove('translate-x-full', '-translate-x-full');
+                    } else {
+                        if (id === 'lesson-map') drawer.classList.add('-translate-x-full');
+                        else drawer.classList.add('translate-x-full');
+                    }
+                } else {
+                    if (drawerId === 'lesson-map') drawer.classList.add('-translate-x-full');
+                    else drawer.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        function clearNotes() {
+            document.getElementById('t-notes').value = '';
+            document.getElementById('t-notes').focus();
+        }
+
+        function revealIntel(key, el = null) {
+            const data = intelDB[key];
+            if (!data) return;
+            
+            if (el) {
+                document.querySelectorAll('.lyric-word').forEach(r => r.classList.remove('active'));
+                el.classList.add('active');
+            }
+            
+            document.getElementById('intel-content').innerHTML = `
+                <div class="flex flex-col items-center text-center mb-10 fade-in">
+                    <span class="text-7xl mb-6 drop-shadow-lg">${data.emoji}</span>
+                    <h2 class="font-black text-4xl text-white mb-4 drop-shadow-md">${data.title}</h2>
+                    <span class="glass-panel text-white border border-white/20 px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-widest shadow-sm">${data.type}</span>
+                </div>
+                <div class="mb-6 slide-up">
+                    <p class="text-spSubtext text-xs uppercase font-bold tracking-widest mb-2 drop-shadow-sm">Meaning</p>
+                    <p class="text-white text-xl font-medium leading-relaxed">${data.meaning}</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl slide-up border border-white/5" style="animation-delay: 0.1s">
+                    <p class="text-spGreen text-xs uppercase font-bold tracking-widest mb-3 drop-shadow-sm">Example</p>
+                    <p class="text-white text-lg italic font-medium">"${data.example}"</p>
+                </div>
+                ${data.followUp ? `
+                <div class="stt-box p-5 mt-6 glass-panel rounded-xl shadow-lg slide-up" style="animation-delay: 0.2s">
+                    <span class="text-xs text-spGreen uppercase font-bold tracking-widest mb-2 block">Your Turn:</span>
+                    <p class="text-white text-base font-medium italic">"${data.followUp}"</p>
+                </div>
+                ` : ''}
+            `;
+            document.getElementById('intel-panel').classList.remove('translate-x-full');
+        }
+        
+        function closeIntel() { 
+            document.getElementById('intel-panel').classList.add('translate-x-full'); 
+            document.querySelectorAll('.lyric-word').forEach(r => r.classList.remove('active'));
+        }
+
+        // Grammar Sandbox Feature
+        function revealSandbox(el, word) {
+            el.innerText = word;
+            el.classList.remove('bg-white/20', 'text-transparent', 'border', 'border-white/20', 'hover:bg-white/30', 'backdrop-blur-md');
+            el.classList.add('text-spGold', 'border-b-2', 'border-spGold', 'drop-shadow-glow-gold', 'bg-transparent', 'px-2');
+            el.style.pointerEvents = 'none';
+            gainXP(10);
+            
+            el.parentElement.classList.add('xp-flash');
+            setTimeout(() => el.parentElement.classList.remove('xp-flash'), 500);
+        }
+
+        function checkCombat(btn, isCorrect, num) {
+            const btns = btn.parentElement.querySelectorAll('.combat-btn');
+            btns.forEach(b => { b.disabled = true; if(b !== btn) b.style.opacity = '0.3'; });
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                gainXP(20);
+                document.getElementById(`drill-${num}`).classList.add('xp-flash');
+                setTimeout(() => document.getElementById(`drill-${num}`).classList.remove('xp-flash'), 500);
+                document.getElementById(`fb-${num}`).classList.remove('hidden');
+            } else {
+                btn.classList.add('wrong');
+                takeDamage(15);
+                setTimeout(() => {
+                    btns.forEach(b => { if(!b.classList.contains('wrong')){ b.disabled = false; b.style.opacity = '1'; } });
+                }, 600);
+            }
+        }
+
+        window.onload = renderStep;
+    </script>
+</body>
+</html>
